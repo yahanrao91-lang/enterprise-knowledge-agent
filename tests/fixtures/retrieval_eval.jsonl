@@ -1,0 +1,56 @@
+{"id": "Q001", "query": "VPN 连接时一直提示连接超时怎么办", "relevant": ["KB-1001"], "category": "VPN"}
+{"id": "Q002", "query": "在家办公 VPN 已经连上但打不开内网系统", "relevant": ["KB-1001"], "category": "VPN"}
+{"id": "Q003", "query": "VPN 登录反复提示用户名或密码错误", "relevant": ["KB-1001", "KB-1011"], "category": "VPN"}
+{"id": "Q004", "query": "如何重新安装公司的 VPN 客户端", "relevant": ["KB-1002"], "category": "VPN"}
+{"id": "Q005", "query": "Mac 安装 VPN 后提示系统扩展被阻止", "relevant": ["KB-1002"], "category": "VPN"}
+{"id": "Q006", "query": "Outlook 收不到新邮件怎么办", "relevant": ["KB-1003"], "category": "EMAIL"}
+{"id": "Q007", "query": "邮件卡在发件箱一直发不出去", "relevant": ["KB-1003"], "category": "EMAIL"}
+{"id": "Q008", "query": "手机怎么配置公司企业邮箱", "relevant": ["KB-1004"], "category": "EMAIL"}
+{"id": "Q009", "query": "换了新手机后邮箱一直提示密码错误", "relevant": ["KB-1004", "KB-1011"], "category": "EMAIL"}
+{"id": "Q010", "query": "打印机卡纸了应该怎么把纸取出来", "relevant": ["KB-1005"], "category": "PRINTER"}
+{"id": "Q011", "query": "打印机面板显示碳粉不足还能继续打印吗", "relevant": ["KB-1005"], "category": "PRINTER"}
+{"id": "Q012", "query": "怎么连接楼层里的共享打印机", "relevant": ["KB-1006"], "category": "PRINTER"}
+{"id": "Q013", "query": "打印机驱动安装失败提示驱动未签名", "relevant": ["KB-1006"], "category": "PRINTER"}
+{"id": "Q014", "query": "笔记本搜索不到公司的无线网络", "relevant": ["KB-1007"], "category": "NETWORK"}
+{"id": "Q015", "query": "无线网连接后显示无法获取 IP 地址", "relevant": ["KB-1007"], "category": "NETWORK"}
+{"id": "Q016", "query": "工位网口插上网线还是不能上网", "relevant": ["KB-1008"], "category": "NETWORK"}
+{"id": "Q017", "query": "电脑弹出检测到 IP 地址冲突", "relevant": ["KB-1008"], "category": "NETWORK"}
+{"id": "Q018", "query": "电脑突然蓝屏显示 IRQL_NOT_LESS_OR_EQUAL", "relevant": ["KB-1009"], "category": "HARDWARE"}
+{"id": "Q019", "query": "蓝屏后系统自动重启看不到错误代码", "relevant": ["KB-1009"], "category": "HARDWARE"}
+{"id": "Q020", "query": "办公电脑开机要五六分钟特别慢", "relevant": ["KB-1010"], "category": "HARDWARE"}
+{"id": "Q021", "query": "电脑很卡 任务管理器磁盘占用一直百分之百", "relevant": ["KB-1010"], "category": "HARDWARE"}
+{"id": "Q022", "query": "忘记域账号密码怎么自己重置", "relevant": ["KB-1011"], "category": "ACCOUNT"}
+{"id": "Q023", "query": "账号密码输错好几次被锁定了", "relevant": ["KB-1011"], "category": "ACCOUNT"}
+{"id": "Q024", "query": "换了新手机 MFA 动态码一直无效", "relevant": ["KB-1012"], "category": "ACCOUNT"}
+{"id": "Q025", "query": "手机丢失企业验证器被删除了怎么恢复", "relevant": ["KB-1012"], "category": "ACCOUNT"}
+{"id": "Q026", "query": "怎么访问部门的共享文件夹", "relevant": ["KB-1013"], "category": "COLLABORATION"}
+{"id": "Q027", "query": "网盘里误删的文件还能找回来吗", "relevant": ["KB-1013", "KB-1021"], "category": "COLLABORATION"}
+{"id": "Q028", "query": "公司电脑可以自己下载安装软件吗", "relevant": ["KB-1014"], "category": "SOFTWARE"}
+{"id": "Q029", "query": "申请专业软件需要提供什么许可证材料", "relevant": ["KB-1014"], "category": "SOFTWARE"}
+{"id": "Q030", "query": "会议室投影仪显示无信号怎么切换", "relevant": ["KB-1015"], "category": "FACILITY"}
+{"id": "Q031", "query": "笔记本按 Win 加 P 没有反应无法投屏", "relevant": ["KB-1015", "KB-1016"], "category": "FACILITY"}
+{"id": "Q032", "query": "外接显示器黑屏提示 No Signal", "relevant": ["KB-1016"], "category": "HARDWARE"}
+{"id": "Q033", "query": "显示器提示输入信号超出范围", "relevant": ["KB-1016"], "category": "HARDWARE"}
+{"id": "Q034", "query": "有线键盘突然完全没反应", "relevant": ["KB-1017"], "category": "HARDWARE"}
+{"id": "Q035", "query": "无线鼠标频繁断连需要重新配对", "relevant": ["KB-1017"], "category": "HARDWARE"}
+{"id": "Q036", "query": "企业微信电脑端扫码登录没有反应", "relevant": ["KB-1018"], "category": "COLLABORATION"}
+{"id": "Q037", "query": "企业微信消息延迟手机和电脑不同步", "relevant": ["KB-1018"], "category": "COLLABORATION"}
+{"id": "Q038", "query": "浏览器提示证书错误还能继续访问吗", "relevant": ["KB-1019"], "category": "SOFTWARE"}
+{"id": "Q039", "query": "内部系统页面按钮点不动显示错乱", "relevant": ["KB-1019"], "category": "SOFTWARE"}
+{"id": "Q040", "query": "安全软件弹出病毒告警应该怎么处理", "relevant": ["KB-1020"], "category": "SECURITY"}
+{"id": "Q041", "query": "收到可疑钓鱼邮件要不要点链接", "relevant": ["KB-1020"], "category": "SECURITY"}
+{"id": "Q042", "query": "重要文件误删了怎么从备份恢复", "relevant": ["KB-1021"], "category": "SECURITY"}
+{"id": "Q043", "query": "文件服务器的备份会保留多少天", "relevant": ["KB-1021"], "category": "SECURITY"}
+{"id": "Q044", "query": "个人手机能连接公司办公 Wi-Fi 吗", "relevant": ["KB-1022"], "category": "MOBILE"}
+{"id": "Q045", "query": "新员工入职当天怎么领取电脑", "relevant": ["KB-1023"], "category": "ONBOARDING"}
+{"id": "Q046", "query": "新同事的域账号多久能开通", "relevant": ["KB-1023"], "category": "ONBOARDING"}
+{"id": "Q047", "query": "离职时需要归还哪些 IT 设备", "relevant": ["KB-1024"], "category": "OFFBOARDING"}
+{"id": "Q048", "query": "离职后企业邮箱还能保留多久", "relevant": ["KB-1024"], "category": "OFFBOARDING"}
+{"id": "Q049", "query": "复合机怎么扫描文件并发送到邮箱", "relevant": ["KB-1025"], "category": "PRINTER"}
+{"id": "Q050", "query": "扫描件上面有纵向条纹怎么清洁", "relevant": ["KB-1025"], "category": "PRINTER"}
+{"id": "Q051", "query": "视频会议对方听不到我的声音", "relevant": ["KB-1026"], "category": "COLLABORATION"}
+{"id": "Q052", "query": "视频会议共享屏幕非常卡顿", "relevant": ["KB-1026"], "category": "COLLABORATION"}
+{"id": "Q053", "query": "怎么申请财务系统的查询权限", "relevant": ["KB-1027"], "category": "ACCOUNT"}
+{"id": "Q054", "query": "导出客户数据需要谁审批", "relevant": ["KB-1027"], "category": "ACCOUNT"}
+{"id": "Q055", "query": "工作笔记本坏了怎么提交报修", "relevant": ["KB-1028"], "category": "ASSET"}
+{"id": "Q056", "query": "维修期间可以借一台备用机吗", "relevant": ["KB-1028"], "category": "ASSET"}

@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-knowledge-agent"
+version = "0.4.0"
+description = "企业智能知识库与 AI 工单处理 Agent —— 第四阶段：登录、RBAC 与服务工作台"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "LicenseRef-Proprietary"
+authors = [{ name = "Demo Project" }]
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "SQLAlchemy>=2.0.36,<2.1",
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7,<3.0",
+    "alembic>=1.14,<2.0",
+    "chromadb>=1.0,<2.0",
+    "sentence-transformers>=5.0,<7.0",
+    "torch>=2.4,<3.0",
+    "transformers>=4.40,<6.0",
+    "numpy>=1.26,<3.0",
+    "pypdf>=5.0,<8.0",
+    "python-docx>=1.1,<2.0",
+    "python-multipart>=0.0.9,<1.0",
+    "jieba>=0.42,<1.0",
+    "rank-bm25>=0.2,<1.0",
+    "openai>=1.60,<3.0",
+    "pwdlib[argon2]>=0.3,<1.0",
+    "PyJWT>=2.9,<3.0",
+    "streamlit>=1.40,<2.0",
+    "pandas>=2.2,<4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28,<1.0",
+    "pytest>=8.3,<10.0",
+    "pytest-cov>=6.0,<8.0",
+    "ruff>=0.8,<1.0",
+    "reportlab>=4.0,<6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config --cov=enterprise_knowledge_agent --cov-report=term-missing --cov-fail-under=80"
+filterwarnings = [
+    "ignore::DeprecationWarning:pydantic.*",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["enterprise_knowledge_agent"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests", "scripts", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = [
+    "RUF001", # 中文全角标点在字符串中会被误报为歧义字符
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]

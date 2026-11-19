@@ -1,0 +1,52 @@
+sequenceDiagram
+    autonumber
+    actor U as 员工 / IT 支持
+    participant FE as Streamlit AI 助手
+    participant API as FastAPI /agent/chat
+    participant SVC as AgentService
+    participant LLM as DeepSeek
+    participant KB as 知识检索（BGE + BM25 + RRF）
+    participant TK as 工单服务
+    participant PA as PendingAction
+    participant DB as SQLite / 审计
+
+    U->>FE: 输入问题
+    FE->>API: POST /agent/chat + Bearer JWT
+    API->>SVC: chat(message, session_id)
+    SVC->>DB: 保存用户消息，加载会话历史
+    SVC->>LLM: Chat Completions + 6 个工具定义
+
+    loop 最多 5 轮 / 最多 5 次工具调用
+        LLM-->>SVC: 文本回答 或 tool_calls
+        alt 只读工具
+            SVC->>SVC: 校验白名单与参数
+            SVC->>KB: search_knowledge（如需要）
+            KB-->>SVC: 文本块 + [KB-xxxx#chunk-nnnn]
+            SVC->>TK: get_ticket / list_tickets（如需要）
+            TK-->>SVC: 工单数据（按归属过滤）
+            SVC->>LLM: 工具结果回填，继续生成
+        else 写工具
+            SVC->>TK: 只读检查（不写入）
+            SVC->>PA: 生成预览 + SHA-256 + 10 分钟 TTL
+            PA-->>SVC: PENDING
+            SVC-->>API: 回答 + pending_action
+            API-->>FE: 展示“待确认写操作”卡片
+        end
+    end
+
+    API->>DB: 保存助手消息 / 工具事件 / 审计
+    API-->>FE: 回答 + sources + tool_events
+    FE-->>U: 渲染回答与知识来源
+
+    U->>FE: 点击“确认执行”
+    FE->>API: POST /agent/actions/{id}/confirm
+    API->>PA: 条件更新 PENDING → EXECUTING
+    alt 状态已变更 / 已过期 / 哈希不匹配
+        PA-->>API: 409，拒绝执行
+    else 校验通过
+        PA->>TK: 执行创建 / 评论 / 流转
+        TK->>DB: 写入业务数据 + 审计
+        PA->>DB: 标记 EXECUTED
+        API-->>FE: 执行结果
+        FE-->>U: “已确认并执行”
+    end

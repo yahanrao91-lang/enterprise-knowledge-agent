@@ -1,0 +1,68 @@
+# 环境与密钥
+.env
+.env.*
+!.env.example
+
+# 隔离演示环境（数据库副本、Chroma 副本、演示账号与临时密钥）
+.demo/
+
+# Python 虚拟环境
+.venv/
+venv/
+
+# SQLite 数据库（本地演示数据）
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# 模型权重、本地向量库与上传文件（data/ 已整体忽略，这里显式声明）
+data/models/
+data/chroma/
+data/knowledge/uploads/
+data/backups/
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+*.pt
+*.pth
+
+# 证书与私钥
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 临时下载目录
+.tmp_net/
+
+# 日志
+logs/
+*.log
+
+# 本地临时文件
+tmp_*.txt
+*.tmp
+
+# 缓存与构建产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 操作系统
+Thumbs.db
+.DS_Store

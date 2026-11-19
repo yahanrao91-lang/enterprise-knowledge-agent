@@ -1,0 +1,41 @@
+flowchart LR
+    subgraph Ingest["入库流水线（离线 / 上传时）"]
+        direction TB
+        Doc["TXT / Markdown / DOCX / PDF"]
+        Parse["解析与清洗<br/>pypdf · python-docx"]
+        Chunk["分块<br/>600 字 · 100 重叠<br/>按标题优先切分"]
+        Embed["BGE-small-zh-v1.5<br/>512 维向量"]
+        Upsert["Chroma 持久化集合<br/>enterprise_knowledge"]
+        Meta["SQLite 元数据<br/>documents / document_chunks"]
+
+        Doc --> Parse --> Chunk
+        Chunk --> Embed --> Upsert
+        Chunk --> Meta
+    end
+
+    subgraph Query["检索流水线（每次提问）"]
+        direction TB
+        Q["用户问题"]
+        QEmbed["BGE 查询向量<br/>带检索指令前缀"]
+        Semantic["语义召回<br/>Chroma cosine · top_k × 3"]
+        Keywords["关键词召回<br/>jieba + BM25Plus"]
+        Fusion["RRF 融合<br/>k = 60"]
+        Filter["阈值 / 分类 / 部门过滤<br/>min_similarity = 0.30"]
+        TopK["Top-K 结果<br/>默认 5 条"]
+        Cite["引用标注<br/>[KB-1001#chunk-0004]"]
+        Answer["LLM 基于证据回答<br/>来源可回溯"]
+
+        Q --> QEmbed --> Semantic
+        Q --> Keywords
+        Semantic --> Fusion
+        Keywords --> Fusion
+        Fusion --> Filter --> TopK --> Cite --> Answer
+    end
+
+    Upsert -.-> Semantic
+    Meta -.-> Filter
+
+    classDef ingest fill:#ECFDF5,stroke:#059669,color:#022C22
+    classDef query fill:#EFF6FF,stroke:#2563EB,color:#172554
+    class Doc,Parse,Chunk,Embed,Upsert,Meta ingest
+    class Q,QEmbed,Semantic,Keywords,Fusion,Filter,TopK,Cite,Answer query

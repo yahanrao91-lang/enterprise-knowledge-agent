@@ -1,0 +1,258 @@
+{
+  "version": "1.0.0",
+  "description": "企业 IT 服务台虚构示例知识库。全部内容为演示数据，不包含真实个人信息或生产环境配置。",
+  "documents": [
+    {
+      "file": "vpn-connection-troubleshooting.md",
+      "code": "KB-1001",
+      "title": "VPN 连接失败排查手册",
+      "category": "VPN",
+      "department": "IT",
+      "version": "1.4",
+      "tags": ["VPN", "远程办公", "连接失败"]
+    },
+    {
+      "file": "vpn-client-installation.md",
+      "code": "KB-1002",
+      "title": "VPN 客户端安装与升级指南",
+      "category": "VPN",
+      "department": "IT",
+      "version": "1.2",
+      "tags": ["VPN", "客户端", "安装"]
+    },
+    {
+      "file": "email-outlook-troubleshooting.md",
+      "code": "KB-1003",
+      "title": "Outlook 邮箱无法收发邮件处理",
+      "category": "EMAIL",
+      "department": "IT",
+      "version": "1.3",
+      "tags": ["邮箱", "Outlook", "收发失败"]
+    },
+    {
+      "file": "email-mobile-setup.md",
+      "code": "KB-1004",
+      "title": "企业邮箱移动端配置与密码说明",
+      "category": "EMAIL",
+      "department": "IT",
+      "version": "1.1",
+      "tags": ["邮箱", "手机", "Exchange"]
+    },
+    {
+      "file": "printer-paper-jam.md",
+      "code": "KB-1005",
+      "title": "打印机卡纸、缺纸与常见面板提示",
+      "category": "PRINTER",
+      "department": "ADMIN",
+      "version": "1.0",
+      "tags": ["打印机", "卡纸", "缺纸"]
+    },
+    {
+      "file": "printer-driver-setup.md",
+      "code": "KB-1006",
+      "title": "打印机驱动安装与共享打印机连接",
+      "category": "PRINTER",
+      "department": "IT",
+      "version": "1.2",
+      "tags": ["打印机", "驱动", "共享"]
+    },
+    {
+      "file": "wifi-connectivity.md",
+      "code": "KB-1007",
+      "title": "Wi-Fi 无线网络连接问题排查",
+      "category": "NETWORK",
+      "department": "IT",
+      "version": "1.5",
+      "tags": ["无线", "Wi-Fi", "网络"]
+    },
+    {
+      "file": "wired-network-ip.md",
+      "code": "KB-1008",
+      "title": "有线网络不通与 IP 地址冲突",
+      "category": "NETWORK",
+      "department": "IT",
+      "version": "1.1",
+      "tags": ["有线网络", "IP 冲突", "网口"]
+    },
+    {
+      "file": "windows-bluescreen.md",
+      "code": "KB-1009",
+      "title": "Windows 蓝屏与自动重启排查",
+      "category": "HARDWARE",
+      "department": "IT",
+      "version": "1.3",
+      "tags": ["蓝屏", "Windows", "崩溃"]
+    },
+    {
+      "file": "slow-computer.md",
+      "code": "KB-1010",
+      "title": "电脑开机慢、运行卡顿优化指引",
+      "category": "HARDWARE",
+      "department": "IT",
+      "version": "1.2",
+      "tags": ["开机慢", "卡顿", "性能"]
+    },
+    {
+      "file": "account-password-reset.md",
+      "code": "KB-1011",
+      "title": "域账号密码重置与账号锁定解锁",
+      "category": "ACCOUNT",
+      "department": "IT",
+      "version": "1.6",
+      "tags": ["密码", "账号锁定", "域账号"]
+    },
+    {
+      "file": "mfa-bind-recovery.md",
+      "code": "KB-1012",
+      "title": "多因素认证 MFA 绑定、更换与丢失恢复",
+      "category": "ACCOUNT",
+      "department": "IT",
+      "version": "1.2",
+      "tags": ["MFA", "双因素", "验证器"]
+    },
+    {
+      "file": "file-share-clouddisk.md",
+      "code": "KB-1013",
+      "title": "企业网盘与共享文件夹使用说明",
+      "category": "COLLABORATION",
+      "department": "IT",
+      "version": "1.3",
+      "tags": ["网盘", "共享文件夹", "权限"]
+    },
+    {
+      "file": "software-install-request.md",
+      "code": "KB-1014",
+      "title": "软件安装、正版授权与白名单申请",
+      "category": "SOFTWARE",
+      "department": "IT",
+      "version": "1.1",
+      "tags": ["软件安装", "授权", "白名单"]
+    },
+    {
+      "file": "meeting-room-projector.md",
+      "code": "KB-1015",
+      "title": "会议室投影与 HDMI 投屏故障处理",
+      "category": "FACILITY",
+      "department": "ADMIN",
+      "version": "1.0",
+      "tags": ["会议室", "投影", "HDMI"]
+    },
+    {
+      "file": "external-monitor.md",
+      "code": "KB-1016",
+      "title": "外接显示器无信号与扩展屏设置",
+      "category": "HARDWARE",
+      "department": "IT",
+      "version": "1.0",
+      "tags": ["显示器", "扩展屏", "无信号"]
+    },
+    {
+      "file": "keyboard-mouse.md",
+      "code": "KB-1017",
+      "title": "键盘、鼠标与 USB 外设失灵的排查",
+      "category": "HARDWARE",
+      "department": "IT",
+      "version": "1.0",
+      "tags": ["键盘", "鼠标", "USB"]
+    },
+    {
+      "file": "wechat-work.md",
+      "code": "KB-1018",
+      "title": "企业微信登录异常与消息不同步",
+      "category": "COLLABORATION",
+      "department": "IT",
+      "version": "1.1",
+      "tags": ["企业微信", "登录", "消息同步"]
+    },
+    {
+      "file": "browser-certificate.md",
+      "code": "KB-1019",
+      "title": "浏览器兼容性、缓存与证书错误处理",
+      "category": "SOFTWARE",
+      "department": "IT",
+      "version": "1.2",
+      "tags": ["浏览器", "证书", "缓存"]
+    },
+    {
+      "file": "antivirus-security.md",
+      "code": "KB-1020",
+      "title": "病毒查杀、可疑邮件与安全事件上报",
+      "category": "SECURITY",
+      "department": "IT",
+      "version": "1.0",
+      "tags": ["杀毒", "钓鱼邮件", "安全事件"]
+    },
+    {
+      "file": "data-backup.md",
+      "code": "KB-1021",
+      "title": "办公数据备份与误删恢复指引",
+      "category": "SECURITY",
+      "department": "IT",
+      "version": "1.4",
+      "tags": ["备份", "误删", "恢复"]
+    },
+    {
+      "file": "byod-mobile.md",
+      "code": "KB-1022",
+      "title": "手机、平板与 BYOD 设备接入办公网络",
+      "category": "MOBILE",
+      "department": "IT",
+      "version": "1.1",
+      "tags": ["手机", "平板", "BYOD", "移动设备"]
+    },
+    {
+      "file": "onboarding-it.txt",
+      "code": "KB-1023",
+      "title": "新员工入职 IT 账号与设备准备清单",
+      "category": "ONBOARDING",
+      "department": "HR",
+      "version": "1.3",
+      "tags": ["入职", "账号开通", "设备领用"]
+    },
+    {
+      "file": "offboarding-it.docx",
+      "code": "KB-1024",
+      "title": "离职人员设备归还与账号回收流程",
+      "category": "OFFBOARDING",
+      "department": "HR",
+      "version": "1.2",
+      "tags": ["离职", "设备归还", "账号回收"]
+    },
+    {
+      "file": "scanner-network.md",
+      "code": "KB-1025",
+      "title": "扫描仪与网络扫描到邮箱配置",
+      "category": "PRINTER",
+      "department": "ADMIN",
+      "version": "1.0",
+      "tags": ["扫描仪", "扫描到邮箱", "SMB"]
+    },
+    {
+      "file": "video-conference.md",
+      "code": "KB-1026",
+      "title": "视频会议麦克风、摄像头与共享屏幕故障",
+      "category": "COLLABORATION",
+      "department": "ALL",
+      "version": "1.2",
+      "tags": ["视频会议", "麦克风", "摄像头"]
+    },
+    {
+      "file": "access-request.md",
+      "code": "KB-1027",
+      "title": "系统权限、目录访问与数据导出申请",
+      "category": "ACCOUNT",
+      "department": "IT",
+      "version": "1.1",
+      "tags": ["权限申请", "数据访问", "审批"]
+    },
+    {
+      "file": "asset-repair.pdf",
+      "code": "KB-1028",
+      "title": "IT 资产报修、借用与归还流程",
+      "category": "ASSET",
+      "department": "ADMIN",
+      "version": "1.0",
+      "tags": ["资产", "报修", "借用"]
+    }
+  ]
+}

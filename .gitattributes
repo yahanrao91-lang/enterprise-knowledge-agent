@@ -1,0 +1,14 @@
+# 统一换行：仓库内文本使用 LF，避免跨平台差异
+* text=auto eol=lf
+
+# 二进制文件不做换行转换（PDF 可能不含 NUL 字节，会被误判为文本）
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

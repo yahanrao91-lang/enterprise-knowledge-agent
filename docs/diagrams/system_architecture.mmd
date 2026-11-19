@@ -1,0 +1,97 @@
+flowchart TB
+    subgraph Client["用户入口"]
+        Browser["浏览器"]
+    end
+
+    subgraph UI["Streamlit 工作台（frontend/）"]
+        Login["登录 / 改密"]
+        Assistant["AI 助手"]
+        MyTickets["我的工单"]
+        TicketMgmt["工单管理"]
+        KnowledgeMgmt["知识库管理"]
+        AdminDash["管理员看板"]
+        ApiClient["ApiClient<br/>httpx · trust_env=False"]
+    end
+
+    subgraph API["FastAPI 应用（src/.../api）"]
+        AuthAPI["/auth/*"]
+        TicketAPI["/tickets/*"]
+        KnowledgeAPI["/knowledge/*"]
+        AgentAPI["/agent/*"]
+        AdminAPI["/admin/*"]
+        Health["/health"]
+        Middleware["CORS · 请求 ID · 统一错误响应"]
+    end
+
+    subgraph Domain["领域服务（Service 层）"]
+        AuthSvc["认证服务<br/>Argon2id · JWT · 登录限流"]
+        TicketSvc["工单服务<br/>状态机 · 评论 · 归属校验"]
+        KnowledgeSvc["知识服务<br/>入库 · 分块 · 索引 · 检索"]
+        AgentSvc["AgentService<br/>有界工具循环 · 审计"]
+        ActionSvc["PendingAction<br/>SHA-256 预览哈希 · TTL · 一次性确认"]
+        AuditSvc["审计服务<br/>AuditEvent"]
+    end
+
+    subgraph RAG["检索与模型"]
+        BGE["BGE-small-zh-v1.5<br/>本地 CPU 推理 · 512 维"]
+        Chroma["Chroma 持久化集合<br/>cosine"]
+        BM25["BM25Plus<br/>jieba 分词"]
+        RRF["RRF 融合<br/>k = 60"]
+        DeepSeek["DeepSeek Chat Completions<br/>Function Calling"]
+    end
+
+    subgraph Storage["持久化"]
+        SQLite[("SQLite<br/>SQLAlchemy 2.0 + Alembic 0004")]
+        Files[("知识原文件<br/>data/knowledge/uploads")]
+    end
+
+    Browser --> UI
+    UI --> ApiClient
+    ApiClient -->|"HTTP + Bearer JWT"| Middleware
+    Middleware --> AuthAPI
+    Middleware --> TicketAPI
+    Middleware --> KnowledgeAPI
+    Middleware --> AgentAPI
+    Middleware --> AdminAPI
+    Middleware --> Health
+
+    AuthAPI --> AuthSvc
+    TicketAPI --> TicketSvc
+    KnowledgeAPI --> KnowledgeSvc
+    AgentAPI --> AgentSvc
+    AgentAPI --> ActionSvc
+    AdminAPI --> AuthSvc
+    AdminAPI --> AuditSvc
+
+    TicketSvc --> AuditSvc
+    AuthSvc --> AuditSvc
+    KnowledgeSvc --> AuditSvc
+    AgentSvc --> AuditSvc
+    AgentSvc --> DeepSeek
+    AgentSvc --> TicketSvc
+    AgentSvc --> KnowledgeSvc
+    ActionSvc --> TicketSvc
+
+    KnowledgeSvc --> Files
+    KnowledgeSvc --> BGE
+    KnowledgeSvc --> Chroma
+    KnowledgeSvc --> BM25
+    KnowledgeSvc --> RRF
+
+    AuthSvc --> SQLite
+    TicketSvc --> SQLite
+    KnowledgeSvc --> SQLite
+    AgentSvc --> SQLite
+    ActionSvc --> SQLite
+    AuditSvc --> SQLite
+
+    classDef ui fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+    classDef api fill:#F5F3FF,stroke:#7C3AED,color:#2E1065
+    classDef svc fill:#ECFEFF,stroke:#0891B2,color:#083344
+    classDef rag fill:#FDF2F8,stroke:#DB2777,color:#500724
+    classDef store fill:#F1F5F9,stroke:#475569,color:#0F172A
+    class Login,Assistant,MyTickets,TicketMgmt,KnowledgeMgmt,AdminDash,ApiClient ui
+    class AuthAPI,TicketAPI,KnowledgeAPI,AgentAPI,AdminAPI,Health,Middleware api
+    class AuthSvc,TicketSvc,KnowledgeSvc,AgentSvc,ActionSvc,AuditSvc svc
+    class BGE,Chroma,BM25,RRF,DeepSeek rag
+    class SQLite,Files store
