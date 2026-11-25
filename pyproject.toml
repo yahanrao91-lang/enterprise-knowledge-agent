@@ -32,6 +32,8 @@ dependencies = [
     "PyJWT>=2.9,<3.0",
     "streamlit>=1.40,<2.0",
     "pandas>=2.2,<4.0",
+    # LangGraph 工作流编排；锁定在 Python 3.13 + Pydantic 2 上验证通过的版本
+    "langgraph==1.2.24",
 ]
 
 [project.optional-dependencies]
