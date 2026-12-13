@@ -11,7 +11,7 @@
 
 ## 实测效果与成本基准（Real DeepSeek API + Local BGE）
 
-> 90 秒完整实操演示：[待替换为 B 站无剪辑演示视频链接]
+> 90 秒完整实操演示：[点击观看 B 站无剪辑实操演示](https://www.bilibili.com/video/BV12ACyzcEZd/)
 
 完整逐题明细与失败/异常案例：[docs/agent_e2e_eval_report.md](docs/agent_e2e_eval_report.md)
 
