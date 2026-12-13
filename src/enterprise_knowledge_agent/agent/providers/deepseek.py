@@ -91,10 +91,12 @@ class DeepSeekProvider:
             kwargs["tool_choice"] = "auto"
 
         last_error: Exception | None = None
+        started_at = time.perf_counter()
         for attempt in range(self._max_retries + 1):
             try:
                 response = self._client.chat.completions.create(**kwargs)
-                return self._to_llm_response(response)
+                latency_ms = (time.perf_counter() - started_at) * 1000.0
+                return self._to_llm_response(response, latency_ms=latency_ms)
             except APITimeoutError as exc:
                 last_error = AgentTimeoutError("模型请求超时，请稍后重试")
                 if attempt < self._max_retries:
@@ -164,7 +166,7 @@ class DeepSeekProvider:
         return any(keyword in lowered for keyword in _CONTEXT_KEYWORDS)
 
     @staticmethod
-    def _to_llm_response(response: Any) -> LLMResponse:
+    def _to_llm_response(response: Any, *, latency_ms: float = 0.0) -> LLMResponse:
         choices = getattr(response, "choices", None) or []
         if not choices:
             raise AgentEmptyResponseError("模型返回了空响应")
@@ -192,8 +194,15 @@ class DeepSeekProvider:
 
         if not content and not tool_calls:
             raise AgentEmptyResponseError("模型返回了空响应")
+
+        usage = getattr(response, "usage", None)
+        prompt_tokens = int(getattr(usage, "prompt_tokens", 0) or 0)
+        completion_tokens = int(getattr(usage, "completion_tokens", 0) or 0)
         return LLMResponse(
             content=content,
             tool_calls=tuple(tool_calls),
             finish_reason=getattr(choice, "finish_reason", None),
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            latency_ms=latency_ms,
         )

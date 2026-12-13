@@ -101,6 +101,37 @@ def test_provider_returns_text_and_disables_thinking() -> None:
     assert call["stream"] is False
 
 
+def test_provider_records_usage_and_latency() -> None:
+    response = SimpleNamespace(
+        choices=[
+            SimpleNamespace(
+                message=SimpleNamespace(content="收到", tool_calls=None),
+                finish_reason="stop",
+            )
+        ],
+        usage=SimpleNamespace(prompt_tokens=123, completion_tokens=45),
+    )
+    provider, _ = _provider([response])
+
+    result = provider.complete([{"role": "user", "content": "hi"}])
+
+    assert result.prompt_tokens == 123
+    assert result.completion_tokens == 45
+    assert result.total_tokens == 168
+    assert result.latency_ms >= 0.0
+
+
+def test_provider_defaults_usage_when_response_has_no_usage() -> None:
+    provider, _ = _provider([_text_response("没有 usage")])
+
+    result = provider.complete([{"role": "user", "content": "hi"}])
+
+    assert result.prompt_tokens == 0
+    assert result.completion_tokens == 0
+    assert result.total_tokens == 0
+    assert result.latency_ms >= 0.0
+
+
 def test_provider_parses_tool_calls_and_ignores_reasoning() -> None:
     response = SimpleNamespace(
         choices=[

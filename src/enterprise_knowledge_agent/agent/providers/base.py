@@ -19,15 +19,25 @@ class LLMToolCall:
 
 @dataclass(frozen=True)
 class LLMResponse:
-    """一次 Chat Completions 的归一化结果。"""
+    """一次 Chat Completions 的归一化结果。
+
+    token 与耗时为可选遥测字段，默认值保证既有 Provider/测试无需改动。
+    """
 
     content: str | None
     tool_calls: tuple[LLMToolCall, ...] = ()
     finish_reason: str | None = None
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    latency_ms: float = 0.0
 
     @property
     def has_tool_calls(self) -> bool:
         return bool(self.tool_calls)
+
+    @property
+    def total_tokens(self) -> int:
+        return self.prompt_tokens + self.completion_tokens
 
 
 class LLMProvider(Protocol):

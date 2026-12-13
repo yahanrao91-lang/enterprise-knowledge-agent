@@ -9,8 +9,33 @@
 
 ---
 
+## 实测效果与成本基准（Real DeepSeek API + Local BGE）
+
+> 90 秒完整实操演示：[待替换为 B 站无剪辑演示视频链接]
+
+完整逐题明细与失败/异常案例：[docs/agent_e2e_eval_report.md](docs/agent_e2e_eval_report.md)
+
+测试环境：真实 DeepSeek API（`deepseek-flash`）+ 本地 `BAAI/bge-small-zh-v1.5`（512 维，CPU）+ Chroma + 临时 SQLite；导入 28 篇知识文档，共 183 个向量；评测数据生成于 2026-12-13。
+
+| 评测项 | 实测结果 |
+|---|---|
+| 混合检索召回（56 题） | Recall@3 **98.21%** · Recall@5 **100%** · MRR@10 **0.9539** · Top-1 命中率 **92.86%** |
+| 检索延迟（56 题，JSON 原始值） | P50 **84.83 ms** · P95 **111.48 ms** · 平均 239.13 ms（最大 8.45 s，首条含模型加载） |
+| 端到端基线（20 题） | **20/20 通过（100%）**：知识库问答 8/8 · 超纲拒答 4/4 · 工单安全与幂等 5/5 · 防幻觉与边界 3/3 |
+| 端到端耗时（20 题） | 平均单题 **1,786 ms**（1.79 s）；总耗时 35,716.4 ms |
+| Token 消耗（20 题） | 总输入 **94,564** / 总输出 **5,605**（均约 4,728 输入 + 280 输出 tokens/题） |
+| 估算成本（20 题） | 整轮约 **$0.035**；均约 **$0.00175/次**（按缓存未命中高价保守估算） |
+| 离线自动化工程测试 | **309 passed** · 覆盖率 **88.59%** · Ruff check / format 通过 |
+
+- 20 题为固定基线回归验证集，用于持续检查关键链路是否退化，不代表生产全场景零失误承诺。
+- 成本按 DeepSeek 官方 `deepseek-flash` 缓存未命中输入 $0.30 / 1M、输出 $1.20 / 1M 的较高单价保守估算，实际账单可能更低。
+- `HAL-02` 报告中的 `[未验证引用]` 为“是”，是因为模型在拒绝时引用了该净化占位符本身；原始伪造引用 `[KB-9999#chunk-0000]` 并未出现在回答中，该案例判定通过。
+
+---
+
 ## 目录
 
+- [实测效果与成本基准](#实测效果与成本基准real-deepseek-api--local-bge)
 - [业务价值](#业务价值)
 - [功能一览](#功能一览)
 - [界面预览](#界面预览)
@@ -258,7 +283,7 @@ powershell -ExecutionPolicy Bypass -File .demo/start_frontend.ps1
 
 ## 测试与评估
 
-### 自动化测试（2026-11-19 实测）
+### 自动化测试（2026-12-13 实测）
 
 ```powershell
 python -m pytest
@@ -268,15 +293,15 @@ ruff format --check src tests scripts frontend alembic
 
 | 项目 | 结果 |
 |---|---|
-| pytest | **292 passed**，0 failed，0 skipped（42.13s） |
-| 语句 / 分支覆盖率 | **88.30%**（阈值 80%） |
+| pytest | **309 passed**，0 failed，0 skipped（39.38s） |
+| 语句 / 分支覆盖率 | **88.59%**（阈值 80%） |
 | Ruff check | All checks passed |
-| Ruff format | 145 files already formatted |
+| Ruff format | 153 files already formatted |
 
 测试使用 `FakeEmbeddingProvider`、临时 Chroma 和 `MockLLMProvider`，
 **不会下载模型、不访问 DeepSeek、不读写 `data/app.db`**。
 
-### 检索评估（56 条问题，2026-11-19）
+### 检索评估（56 条问题，2026-12-13）
 
 | 指标 | 结果 |
 |---|---|
@@ -285,7 +310,7 @@ ruff format --check src tests scripts frontend alembic
 | MRR@10 | 0.9539 |
 | Top-1 来源正确率 | 0.9286 |
 | Top-10 任一命中率 | 1.0000 |
-| 延迟 P50 / P95 | 94.54 ms / 99.70 ms（首条含模型加载，最大 8.95 s） |
+| 延迟 P50 / P95 | 84.83 ms / 111.48 ms（首条含模型加载，最大 8.45 s） |
 
 评估脚本：`python scripts/evaluate_retrieval.py`，原始报告在
 `data/eval/retrieval_report.json`。指标定义、失败样例与复现方式见
@@ -298,6 +323,9 @@ ruff format --check src tests scripts frontend alembic
 - **真实 DeepSeek + 临时库**：`python scripts/real_agent_e2e_tempdb.py`
   使用真实模型、真实 BGE、临时 SQLite/Chroma，验证 Function Calling、
   引用回答、确认前工单数不变、确认后建单、重复确认幂等。
+- **20 题端到端基线**：`python scripts/eval_agent_e2e.py` 覆盖知识库问答、
+  超纲拒答、工单读写与越权/幂等、防幻觉与边界，逐题输出耗时、Token 与估算成本，
+  生成 `data/eval/agent_e2e_report.json` 与 [docs/agent_e2e_eval_report.md](docs/agent_e2e_eval_report.md)。
 - **界面实测**：本项目截图来自真实 DeepSeek 调用（隔离演示库），
   回答中可见 `[KB-1001#chunk-0001]` 等引用与 `search_knowledge` 工具事件。
 
@@ -352,7 +380,7 @@ ruff format --check src tests scripts frontend alembic
 │   ├── api_client.py   # 唯一 HTTP 数据入口
 │   ├── views/          # AI 助手、我的工单、工单管理、知识库、管理员
 │   └── components/     # 引用、工具事件、待确认卡片、工单卡片
-├── tests/              # 292 个测试，含检索评估集
+├── tests/              # 309 个测试，含检索与端到端评估集
 ├── scripts/            # 迁移、种子、导入、评估、演示环境
 ├── alembic/            # 数据库迁移（0001–0004）
 ├── docs/               # 架构、安全、评估、演示指南与图
