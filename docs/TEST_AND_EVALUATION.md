@@ -3,6 +3,22 @@
 > 本文记录项目的测试策略、最近一次实测结果、检索评估口径，以及哪些内容尚未覆盖。
 > 所有数字均来自本机实际执行，不使用估算值。
 
+> **当前基线：2026-12-13。** 2026-11-19 的数据保留在对应章节并标注为「历史基线」，仅用于追溯，不代表当前状态。
+
+## 0. 最新实测结果速览（2026-12-13）
+
+| 项目 | 最新结果 |
+|---|---|
+| 自动化测试 | **309 passed**，0 failed，0 skipped（39.38s） |
+| 覆盖率 | **88.59%**（语句与分支，阈值 80%） |
+| Ruff | check 通过；format 153 files already formatted |
+| 检索评估（56 题） | Recall@3 **98.21%**；Recall@5 **100%**；MRR@10 **0.9539**；Top-1 **92.86%** |
+| 检索延迟（56 题） | P50 **84.83 ms**；P95 **111.48 ms**；平均 **239.13 ms** |
+| 端到端基线（20 题） | **20/20 通过（100%）**；详见 [agent_e2e_eval_report.md](agent_e2e_eval_report.md) |
+
+原始报告：[retrieval_report.json](../data/eval/retrieval_report.json)、
+[agent_e2e_report.json](../data/eval/agent_e2e_report.json)。
+
 ## 1. 测试策略
 
 | 层级 | 方式 | 说明 |
@@ -26,6 +42,38 @@
 因此 **CI 或本地测试不需要网络、API Key 或模型权重**。
 
 ## 2. 自动化测试实测
+
+### 2.1 2026-12-13 最新实测结果
+
+执行时间：2026-12-13。
+
+```powershell
+python -m pytest
+```
+
+结果：
+
+```text
+309 passed in 39.38s
+
+Required test coverage of 80% reached. Total coverage: 88.59%
+```
+
+| 项目 | 结果 |
+|---|---|
+| 通过 | 309 |
+| 失败 | 0 |
+| 跳过 | 0 |
+| 总覆盖率 | 88.59% |
+| 阈值 | 80%（`--cov-fail-under=80`） |
+| 耗时 | 39.38s |
+
+覆盖率配置见 [pyproject.toml](../pyproject.toml)：`branch = true`，
+只统计 `enterprise_knowledge_agent` 包。
+
+### 2.2 2026-11-19 历史基线（保留）
+
+> 以下为 2026-11-19 的历史执行记录，仅用于追溯；当前基线见 2.1。
 
 执行时间：2026-11-19。
 
@@ -51,9 +99,6 @@ Required test coverage of 80% reached. Total coverage: 88.30%
 | 分支覆盖 | 658 个分支中 128 个部分覆盖 |
 | 总覆盖率 | 88.30% |
 | 阈值 | 80%（`--cov-fail-under=80`） |
-
-覆盖率配置见 [pyproject.toml](../pyproject.toml)：`branch = true`，
-只统计 `enterprise_knowledge_agent` 包。
 
 ### 测试文件分布
 
@@ -93,11 +138,11 @@ ruff check src tests scripts frontend alembic
 ruff format --check src tests scripts frontend alembic
 ```
 
-实测：
+实测（2026-12-13）：
 
 ```text
 All checks passed!
-145 files already formatted
+153 files already formatted
 ```
 
 Ruff 规则：`E`、`F`、`I`、`UP`、`B`、`C4`、`SIM`、`RUF`，行宽 100。
@@ -118,6 +163,36 @@ Ruff 规则：`E`、`F`、`I`、`UP`、`B`、`C4`、`SIM`、`RUF`，行宽 100�
 | 参数 | top_k=10、candidate_multiplier=3、rrf_k=60、min_similarity=0.30 |
 
 ### 4.2 实测指标
+
+#### 2026-12-13 最新结果
+
+报告生成时间：2026-12-13T08:04:31.068999+00:00，文件：
+[retrieval_report.json](../data/eval/retrieval_report.json)。
+
+| 指标 | 结果 |
+|---|---|
+| Recall@3 | 0.9821 |
+| Recall@5 | 1.0000 |
+| MRR@10 | 0.9539 |
+| Top-1 来源正确率 | 0.9286（52/56） |
+| Top-10 任一命中率 | 1.0000 |
+| 状态 | 56/56 查询成功 |
+
+延迟（毫秒）：
+
+| 指标 | 值 |
+|---|---|
+| 平均 | 239.13 |
+| P50 | 84.83 |
+| P95 | 111.48 |
+| 最大 | 8452.04 |
+
+> 最大值约 8.45 秒，包含首次查询的模型加载/预热成本，不代表稳定检索延迟。
+> 报告中保留了逐条查询的排名与命中文档，可用于分析失败样例。
+
+#### 2026-11-19 历史基线（保留）
+
+> 以下为 2026-11-19 的历史结果，仅用于追溯；当前基线见上。
 
 报告生成时间：2026-11-19T07:03:51Z，文件：
 `data/eval/retrieval_report.json`。
@@ -201,6 +276,23 @@ Phase 5 的 7 张截图来自真实运行环境：
 - “待确认写操作 · 创建工单”卡片与“确认执行 / 取消操作”按钮。
 
 截图用于展示，不作为自动化断言；界面回归仍依赖人工与基础组件测试。
+
+### 5.4 2026-12-13 端到端基线（20/20）
+
+| 项目 | 结果 |
+|---|---|
+| 用例数 | 20 |
+| 通过 / 失败 | 20 / 0 |
+| 通过率 | 100% |
+| 知识库问答 | 8/8 |
+| 超纲拒答 | 4/4 |
+| 工单安全与幂等 | 5/5 |
+| 防幻觉与边界 | 3/3 |
+| 总耗时 | 35,716.40 ms |
+| 平均单题耗时 | 1,785.82 ms |
+
+逐题明细、Token 与成本见 [agent_e2e_eval_report.md](agent_e2e_eval_report.md)；
+原始数据见 [agent_e2e_report.json](../data/eval/agent_e2e_report.json)。
 
 ## 6. 未覆盖与不在自动化范围的内容
 

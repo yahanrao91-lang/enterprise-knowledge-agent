@@ -94,7 +94,7 @@
 | 唯一管理员自我降级 | 409 |
 | 未配置模型 | 503，不生成假回答 |
 
-完整的 292 个测试与覆盖率见 [TEST_AND_EVALUATION.md](TEST_AND_EVALUATION.md)。
+完整的 309 个测试（2026-12-13 实测）与覆盖率见 [TEST_AND_EVALUATION.md](TEST_AND_EVALUATION.md)。
 
 ## 4. 已知限制与残余风险
 

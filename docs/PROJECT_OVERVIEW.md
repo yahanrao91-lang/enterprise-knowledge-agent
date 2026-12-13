@@ -87,13 +87,19 @@
 
 ## 7. 质量基线
 
-| 指标 | 当前值（2026-11-19） |
+| 指标 | 当前值（2026-12-13） |
 |---|---|
-| 自动化测试 | 292 passed |
-| 覆盖率 | 88.30%（语句与分支） |
-| Ruff | check / format 全部通过 |
+| 自动化测试 | 309 passed |
+| 覆盖率 | 88.59%（语句与分支） |
+| Ruff | check / format 全部通过（153 files formatted） |
+| 检索 Recall@3 | 0.9821（56 条问题） |
 | 检索 Recall@5 | 1.0000（56 条问题） |
 | 检索 MRR@10 | 0.9539 |
+| 检索延迟 P50 / P95 | 84.83 ms / 111.48 ms |
+| 端到端基线 | 20/20 通过（100%） |
+
+> 2026-11-19 历史快照：292 passed / 88.30%，仅作追溯，不再作为当前基线。
+> 最新逐题明细见 [agent_e2e_eval_report.md](agent_e2e_eval_report.md)。
 
 指标的复现方式与口径见 [TEST_AND_EVALUATION.md](TEST_AND_EVALUATION.md)。
 
